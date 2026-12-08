@@ -1,0 +1,42 @@
+# lonchi-website
+
+Sitio de mercadeo de **Lonchi** (https://lonchi.do), la plataforma de TSI Dominicana para que las cocinas y los caterings vendan el plato del día a las personas de sus empresas cliente. La aplicación vive aparte, en https://app.lonchi.do (repositorio `tsidominicana/lonchi`).
+
+Sitio estático, sin compilar: HTML, CSS y un poco de JavaScript. Se publica con GitHub Pages desde `main` (raíz).
+
+## Verlo en local
+
+```bash
+python -m http.server 8791 --directory .
+```
+
+Abrir http://127.0.0.1:8791/ (`?noanim` quita las animaciones; Analytics nunca cuenta fuera de `lonchi.do`).
+
+## Qué hay
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Portada: cómo funciona, para la cocina, para quien come, para las empresas, preguntas y contacto |
+| `privacidad.html`, `terminos.html` | Páginas legales (borrador, requieren revisión legal) |
+| `404.html` | Página no encontrada (`noindex`) |
+| `style.css`, `site.js` | Estilos y comportamiento (menú, pestañas, formulario, eventos de Analytics) |
+| `assets/marca/` | Logos e iconos, copiados de `lonchi/public/marca` |
+| `assets/capturas/` | Capturas reales de la app, retocadas con `tools/retocar-capturas.py` |
+| `assets/fotos/` | Fotos generadas con IA (Codex) para ilustrar |
+| `assets/og-image.jpg` | Tarjeta para compartir (1200×630), sale de `tools/og.html` con `tools/hacer-og.sh` |
+| `fonts/nunito-latin.woff2` | Nunito (OFL), la letra de la app |
+
+## Capturas
+
+Salen de las capturas de demostración de la app. `tools/retocar-capturas.py` quita el indicador de desarrollo de Next.js, cambia el nombre y el logo de la cocina piloto por «Tu Cocina» y un logo neutro (el sitio no nombra clientes), y las deja en WebP: escritorio a 1280×800 y teléfono a 390×800.
+
+## Antes de publicar
+
+- [ ] OK de Luis a la portada (escritorio y teléfono) y a los textos legales.
+- [ ] Formulario: crear la captura de leads «Web Lonchi» en el CRM (equipo Ventas, origen Web Site, con captcha), agregar `lonchi.do` y `www.lonchi.do` a la clave reCAPTCHA que ya usa el CRM y poner en `index.html` `data-url="https://crm.tsi.com.do/api/v1/LeadCapture/form/<formId>"` y `data-captcha="<clave pública>"` en `#formulario`.
+- [ ] Analytics: crear la propiedad GA4 `lonchi.do` y poner el ID `G-…` en la variable `ID` del `<head>` de `index.html`.
+- [ ] Crear el repositorio `tsidominicana/lonchi-website` (público) y activar Pages desde `main` (`/`).
+- [ ] DNS en Cloudflare (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
+- [ ] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
+- [ ] `python tools/version-assets.py` antes de cada publicación (pone `?v=` a CSS, JS e imágenes).
+- [ ] Search Console (prefijo `https://lonchi.do/`), enviar `sitemap.xml`, y pasar la portada por el depurador de Facebook.

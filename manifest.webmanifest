@@ -1,0 +1,15 @@
+{
+  "name": "Lonchi",
+  "short_name": "Lonchi",
+  "description": "El almuerzo de tus empresas, pedido y contado antes de cocinar.",
+  "lang": "es-DO",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff7eb",
+  "theme_color": "#fff7eb",
+  "icons": [
+    { "src": "assets/marca/lonchi-icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/marca/lonchi-icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/marca/lonchi-icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
