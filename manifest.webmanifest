@@ -8,8 +8,8 @@
   "background_color": "#fff7eb",
   "theme_color": "#fff7eb",
   "icons": [
-    { "src": "assets/marca/lonchi-icono-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/marca/lonchi-icono-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/marca/lonchi-icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/marca/lonchi-icono-192.png?v=91ab72bc", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/marca/lonchi-icono-512.png?v=4bfee33a", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/marca/lonchi-icono-maskable-512.png?v=4d3b6ee4", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
