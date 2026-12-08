@@ -40,4 +40,4 @@ Salen de las capturas de demostración de la app. El retoque quita el indicador 
 - [x] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
 - [ ] `python tools/version-assets.py` antes de cada publicación (pone `?v=` a CSS, JS, fuente e imágenes).
 - [x] Search Console: propiedad de dominio `sc-domain:lonchi.do` (cuenta de Google de Luis, la misma de tsi.com.do), verificada por TXT en Cloudflare el 2026-12-08. **No borrar ese TXT.**
-- [ ] Al publicar: enviar `sitemap.xml` en Search Console, pedir la indexación de la portada y pasarla por el depurador de Facebook.
+- [x] Al publicar (2026-12-08): `sitemap.xml` enviado en Search Console, indexación de la portada pedida y tarjeta revisada en el depurador de Facebook.
