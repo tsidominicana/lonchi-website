@@ -2,6 +2,8 @@
 (function () {
   var track = window.track || function () {};
   var sinAnimar = location.search.indexOf('noanim') > -1 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gsap = window.gsap;
+  var conGsap = !sinAnimar && !!gsap && !!window.ScrollTrigger; // GSAP viene de cdnjs; si no carga, queda la aparición simple
 
   /* Año del pie */
   var anio = document.getElementById('anio');
@@ -37,7 +39,10 @@
         var si = t === tab;
         t.setAttribute('aria-selected', String(si));
         t.tabIndex = si ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !si;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        var antes = panel.hidden;
+        panel.hidden = !si;
+        if (si && antes && conGsap) gsap.fromTo(panel, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out', clearProps: 'transform' });
       });
       if (foco) tab.focus();
     }
@@ -52,8 +57,55 @@
     });
   });
 
-  /* Aparición al bajar: nada queda oculto si no hay IntersectionObserver */
-  if (!sinAnimar && 'IntersectionObserver' in window) {
+  /* Animación con GSAP: portada, recorrido de los pasos y aparición al bajar */
+  if (conGsap) {
+    gsap.registerPlugin(window.ScrollTrigger);
+    var raiz = document.documentElement;
+    raiz.classList.add('anima-gsap');
+
+    // Portada: el texto sube, la pantalla aparece, el teléfono «se apoya» y las fichas saltan.
+    gsap.fromTo('.portada__texto > *', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .75, stagger: .09, ease: 'power3.out' });
+    // La vitrina entra cuando se ve: en escritorio, enseguida; en el teléfono, al bajar hasta ella.
+    var vitrina = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.vitrina', start: 'top 85%', once: true } });
+    vitrina
+      .fromTo('.vitrina .ventana', { autoAlpha: 0, y: 44, scale: .97 }, { autoAlpha: 1, y: 0, scale: 1, duration: .9 }, .1)
+      .fromTo('.vitrina .telefono', { autoAlpha: 0, y: 90, rotation: 7 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 1.05, ease: 'back.out(1.3)' }, .4)
+      .fromTo('.vitrina .ficha', { autoAlpha: 0, y: 12, scale: .8 }, { autoAlpha: 1, y: 0, scale: 1, duration: .6, stagger: .2, ease: 'back.out(1.8)' }, .9)
+      .fromTo('.nota-ejemplo', { autoAlpha: 0 }, { autoAlpha: 1, duration: .6 }, 1.1)
+      .call(function () {
+        gsap.to('.ficha--aporte', { y: -7, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        gsap.to('.ficha--corte', { y: 6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      });
+    raiz.classList.remove('pre-anima');
+    // Al bajar, el teléfono se separa un poco de la pantalla.
+    gsap.to('.vitrina .telefono', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // «Cómo funciona»: la línea avanza y cada paso se enciende al llegar.
+    var pasos = gsap.utils.toArray('.paso');
+    if (pasos.length) {
+      var recorrido = gsap.timeline({ scrollTrigger: { trigger: '.pasos', start: 'top 80%', once: true } });
+      recorrido.fromTo('.pasos', { '--avance': 0 }, { '--avance': 1, duration: 1.5, ease: 'power1.inOut' }, 0);
+      pasos.forEach(function (p, i) {
+        var t = i * .45;
+        recorrido
+          .fromTo(p, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power2.out' }, t)
+          .fromTo(p.querySelector('.paso__icono'), { scale: .6 }, { scale: 1, duration: .55, ease: 'back.out(2.2)' }, t + .12)
+          .call(function () { p.classList.add('activo'); }, null, t + .12);
+      });
+    }
+
+    // El resto aparece al bajar, en cascada cuando entran varios a la vez.
+    gsap.set('.revela:not(.paso)', { autoAlpha: 0, y: 26 });
+    window.ScrollTrigger.batch('.revela:not(.paso)', {
+      start: 'top 92%', once: true,
+      onEnter: function (lote) { gsap.to(lote, { autoAlpha: 1, y: 0, duration: .7, stagger: .1, ease: 'power2.out', overwrite: true }); }
+    });
+  }
+
+  else document.documentElement.classList.remove('pre-anima'); // sin GSAP no se espera los 3 s
+
+  /* Aparición al bajar sin GSAP: nada queda oculto si no hay IntersectionObserver */
+  if (!conGsap && !sinAnimar && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anima');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } });

@@ -274,6 +274,23 @@ fieldset.campo { border: 0; padding: 0; margin: 0; }
 .anima .revela { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .anima .revela.visto { opacity: 1; transform: none; }
 
+/* Animación con GSAP: la portada espera oculta a que entre (máximo 3 s, ver <head>) */
+.pre-anima .portada__texto > *, .pre-anima .vitrina > * { visibility: hidden; }
+
+/* «Cómo funciona»: recorrido de los cuatro pasos (solo con las cuatro columnas) */
+.pasos { position: relative; --avance: 1; }
+.pasos::before, .pasos::after {
+  content: ""; position: absolute; top: -28px; left: 51px; right: calc((100% - 60px) / 4 - 51px); height: 3px; border-radius: 3px;
+}
+.pasos::before { background: rgba(61, 86, 68, .14); }
+.pasos::after { background: var(--naranja); transform-origin: left center; transform: scaleX(var(--avance)); }
+.paso::after {
+  content: ""; position: absolute; top: -35px; left: 42px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--naranja); box-shadow: 0 0 0 4px var(--blanco); transition: background-color .3s ease, transform .3s ease;
+}
+.anima-gsap .paso:not(.activo)::after { background: #d5ddd7; transform: scale(.75); }
+@media (max-width: 1080px) { .pasos::before, .pasos::after, .paso::after { display: none; } }
+
 /* Pantallas medianas y teléfono */
 @media (max-width: 1080px) {
   .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
