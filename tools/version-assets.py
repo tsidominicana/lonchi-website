@@ -10,7 +10,7 @@ import hashlib, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Primero los archivos que otros referencian (manifest, css) para que los hashes de las paginas salgan estables.
 PAGES = [ROOT / "manifest.webmanifest", ROOT / "style.css"] + sorted(ROOT.glob("*.html"))
-LOCAL = r"/?(?:assets/[^\"')?#\s]+|style\.css|favicon\.ico|manifest\.webmanifest)"
+LOCAL = r"/?(?:assets/[^\"')?#\s]+|fonts/[^\"')?#\s]+|style\.css|site\.js|favicon\.ico|manifest\.webmanifest)"
 PAT = re.compile(r'(?P<pre>(?:href|src)=["\']|url\(["\']?|"src":\s*")(?P<path>' + LOCAL + r')(?:\?v=[0-9a-f]+)?(?P<frag>#[^"\')\s]*)?')
 
 def digest(rel: str) -> str | None:

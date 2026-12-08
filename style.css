@@ -1,7 +1,7 @@
 /* Sitio de Lonchi. Marca tomada de la app (public/marca y src/estilos/sistema.css). */
 @font-face {
   font-family: "Nunito";
-  src: url("fonts/nunito-latin.woff2") format("woff2");
+  src: url("fonts/nunito-latin.woff2?v=c67f9657") format("woff2");
   font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
