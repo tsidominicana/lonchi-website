@@ -21,14 +21,14 @@ Abrir http://127.0.0.1:8791/ (`?noanim` quita las animaciones; Analytics nunca c
 | `404.html` | Página no encontrada (`noindex`) |
 | `style.css`, `site.js` | Estilos y comportamiento (menú, pestañas, formulario, eventos de Analytics) |
 | `assets/marca/` | Logos e iconos, copiados de `lonchi/public/marca` |
-| `assets/capturas/` | Capturas reales de la app, retocadas con `tools/retocar-capturas.py` |
+| `assets/capturas/` | Capturas reales de la app, retocadas (el script de retoque se guarda fuera del repo porque contiene los nombres originales) |
 | `assets/fotos/` | Fotos generadas con IA (Codex) para ilustrar |
 | `assets/og-image.jpg` | Tarjeta para compartir (1200×630), sale de `tools/og.html` con `tools/hacer-og.sh` |
 | `fonts/nunito-latin.woff2` | Nunito (OFL), la letra de la app |
 
 ## Capturas
 
-Salen de las capturas de demostración de la app. `tools/retocar-capturas.py` quita el indicador de desarrollo de Next.js, cambia el nombre y el logo de la cocina piloto por «Tu Cocina» y un logo neutro (el sitio no nombra clientes), y las deja en WebP: escritorio a 1280×800 y teléfono a 390×800.
+Salen de las capturas de demostración de la app. El retoque quita el indicador de desarrollo de Next.js, cambia el nombre y el logo de la cocina piloto por «Tu Cocina» y un logo neutro (el sitio no nombra clientes), y las deja en WebP: escritorio a 1280×800 y teléfono a 390×800.
 
 ## Antes de publicar
 
