@@ -33,7 +33,7 @@ Salen de las capturas de demostración de la app. `tools/retocar-capturas.py` qu
 ## Antes de publicar
 
 - [ ] OK de Luis a la portada (escritorio y teléfono) y a los textos legales.
-- [ ] Formulario: crear la captura de leads «Web Lonchi» en el CRM (equipo Ventas, origen Web Site, con captcha), agregar `lonchi.do` y `www.lonchi.do` a la clave reCAPTCHA que ya usa el CRM y poner en `index.html` `data-url="https://crm.tsi.com.do/api/v1/LeadCapture/form/<formId>"` y `data-captcha="<clave pública>"` en `#formulario`.
+- [x] Formulario conectado (2026-12-08): captura de leads «Web Lonchi» en el CRM (id `6b18281a967df9c3a`, formId `6b18281a967c70786`, equipo Ventas, origen Web Site, captcha). `lonchi.do` y `www.lonchi.do` agregados a la clave reCAPTCHA compartida del CRM. Falta la prueba real desde lonchi.do ya publicado (y borrar ese lead de prueba).
 - [ ] Analytics: crear la propiedad GA4 `lonchi.do` y poner el ID `G-…` en la variable `ID` del `<head>` de `index.html`.
 - [ ] Crear el repositorio `tsidominicana/lonchi-website` (público) y activar Pages desde `main` (`/`).
 - [ ] DNS en Cloudflare (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
