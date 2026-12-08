@@ -64,45 +64,82 @@
   /* Formulario → lead en el CRM (EspoCRM Lead Capture con reCAPTCHA v3) */
   var f = document.getElementById('formulario');
   if (f) {
+    f.noValidate = true; // los mensajes de error los da el sitio, en español
     var URL_FORM = f.getAttribute('data-url');          // https://crm.tsi.com.do/api/v1/LeadCapture/form/<formId>
     var SITE_KEY = f.getAttribute('data-captcha') || ''; // clave pública de reCAPTCHA v3
     var msg = document.getElementById('formulario-msg');
     var enviar = f.querySelector('button[type=submit]');
     var captchaP;
+    function conLimite(p, ms) {
+      return Promise.race([p, new Promise(function (_, mal) { setTimeout(function () { mal(new Error('tiempo')); }, ms); })]);
+    }
     function cargarCaptcha() {
       if (!SITE_KEY) return Promise.resolve();
-      return captchaP || (captchaP = new Promise(function (ok, mal) {
-        var s = document.createElement('script');
-        s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(SITE_KEY);
-        s.onload = function () { grecaptcha.ready(ok); };
-        s.onerror = function () { mal(new Error('captcha')); };
-        document.head.appendChild(s);
-      }));
+      if (!captchaP) {
+        captchaP = conLimite(new Promise(function (ok, mal) {
+          var s = document.createElement('script');
+          s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(SITE_KEY);
+          s.onload = function () { grecaptcha.ready(ok); };
+          s.onerror = function () { mal(new Error('captcha')); };
+          document.head.appendChild(s);
+        }), 10000).catch(function (e) { captchaP = null; throw e; }); // permite reintentar
+      }
+      return captchaP;
     }
     function mandar(cuerpo) {
       return cargarCaptcha().then(function () {
-        return SITE_KEY ? grecaptcha.execute(SITE_KEY, { action: 'leadCaptureSubmit' }) : '';
+        return SITE_KEY ? conLimite(grecaptcha.execute(SITE_KEY, { action: 'leadCaptureSubmit' }), 10000) : '';
       }).then(function (token) {
         var h = { 'Content-Type': 'application/json' };
         if (token) h['X-Captcha-Token'] = token;
-        return fetch(URL_FORM, { method: 'POST', headers: h, body: JSON.stringify(cuerpo) });
+        var ctl = 'AbortController' in window ? new AbortController() : null;
+        var t = ctl && setTimeout(function () { ctl.abort(); }, 15000);
+        return fetch(URL_FORM, { method: 'POST', headers: h, body: JSON.stringify(cuerpo), signal: ctl && ctl.signal })
+          .finally(function () { clearTimeout(t); });
       });
     }
     function decir(t, ok) { msg.textContent = t; msg.className = 'formulario__msg ' + (ok ? 'ok' : 'error'); }
+    function marcar(campo, texto) {
+      var id = campo.id + '-error', el = document.getElementById(id);
+      if (texto) {
+        if (!el) { el = document.createElement('span'); el.id = id; el.className = 'campo__error'; campo.parentNode.appendChild(el); }
+        el.textContent = texto;
+        campo.setAttribute('aria-invalid', 'true');
+        campo.setAttribute('aria-describedby', id);
+      } else {
+        if (el) el.remove();
+        campo.removeAttribute('aria-invalid');
+        campo.removeAttribute('aria-describedby');
+      }
+    }
+    var reglas = [
+      ['nombre', function (v) { return v.length >= 2 ? '' : 'Escribe tu nombre.'; }],
+      ['negocio', function (v) { return v.length >= 2 ? '' : 'Escribe el nombre de tu cocina o empresa.'; }],
+      ['telefono', function (v) {
+        var d = v.replace(/\D/g, '');
+        return /^[0-9+()\-.\s]+$/.test(v) && d.length >= 10 && d.length <= 15 && !/^(\d)\1+$/.test(d) ? '' : 'Escribe un teléfono válido, con su código de área.';
+      }],
+      ['correo', function (v) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v) ? '' : 'Escribe un correo válido.'; }]
+    ];
     f.addEventListener('focusin', function () { track('form_start', { form_name: 'demo' }); cargarCaptcha().catch(function () {}); }, { once: true });
+    reglas.forEach(function (r) { f.elements[r[0]].addEventListener('input', function () { if (this.getAttribute('aria-invalid')) marcar(this, r[1](this.value.trim())); }); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(f);
       if (d.get('web')) return;
-      var nombre = (d.get('nombre') || '').trim(), negocio = (d.get('negocio') || '').trim();
-      var tel = (d.get('telefono') || '').trim(), correo = (d.get('correo') || '').trim();
-      var tipo = d.get('tipo') || '', mensaje = (d.get('mensaje') || '').trim();
-      if (!nombre || !negocio || tel.replace(/\D/g, '').length < 7) { decir('Completa tu nombre, tu cocina o empresa y un teléfono válido.'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { decir('Escribe un correo válido.'); return; }
+      var primero = null;
+      reglas.forEach(function (r) {
+        var campo = f.elements[r[0]], error = r[1](campo.value.trim());
+        marcar(campo, error);
+        if (error && !primero) primero = campo;
+      });
+      if (primero) { decir('Revisa los campos marcados.'); primero.focus(); return; }
       if (!URL_FORM) { decir('El formulario todavía no está conectado. Inténtalo más tarde.'); return; }
-      var partes = nombre.split(/\s+/), primero = partes.length > 1 ? partes.shift() : '', resto = partes.join(' ') || nombre;
+      var nombre = d.get('nombre').trim(), tipo = d.get('tipo') || '', mensaje = (d.get('mensaje') || '').trim();
+      var partes = nombre.split(/\s+/), nombrePila = partes.length > 1 ? partes.shift() : '', apellido = partes.join(' ') || nombre;
       var cuerpo = {
-        firstName: primero, lastName: resto, accountName: negocio, phoneNumber: tel, emailAddress: correo,
+        firstName: nombrePila, lastName: apellido, accountName: d.get('negocio').trim(),
+        phoneNumber: d.get('telefono').trim(), emailAddress: d.get('correo').trim(),
         description: 'Solicitud de demostración desde la web de Lonchi.\nSoy: ' + tipo + (mensaje ? '\n' + mensaje : '')
       };
       enviar.disabled = true;
@@ -140,7 +177,7 @@
     var visto = {};
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting && !visto[en.target.id]) { visto[en.target.id] = 1; track('view_section', { section_id: en.target.id }); } });
-    }, { threshold: 0.4 });
+    }, { threshold: [0, 0.25] , rootMargin: '0px 0px -40% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
   }
 })();

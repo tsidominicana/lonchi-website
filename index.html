@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lonchi · El almuerzo de tus empresas, pedido y contado antes de cocinar</title>
+<title>Lonchi · Pedidos de almuerzo para cocinas que sirven a empresas</title>
 <meta name="description" content="Lonchi es la plataforma para cocinas y caterings que sirven almuerzo a empresas: publicas el menú del día, cada persona pide desde su teléfono y a la hora de corte tienes las cantidades en firme.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#fff7eb">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Lonchi">
 <meta property="og:locale" content="es_DO">
 <meta property="og:url" content="https://lonchi.do/">
-<meta property="og:title" content="Lonchi · El almuerzo de tus empresas, pedido y contado antes de cocinar">
+<meta property="og:title" content="Lonchi · Pedidos de almuerzo para cocinas que sirven a empresas">
 <meta property="og:description" content="Publicas el menú del día, cada persona pide desde su teléfono y a la hora de corte tu cocina tiene las cantidades en firme.">
 <meta property="og:image" content="https://lonchi.do/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -146,6 +146,7 @@
         </div>
         <div class="ficha ficha--aporte" aria-hidden="true"><span class="ficha__icono"><svg class="icono"><use href="#i-check"/></svg></span><span>Tu empresa pone RD$200.00<small>Así lo ve quien pide</small></span></div>
         <div class="ficha ficha--corte" aria-hidden="true"><span class="ficha__icono"><svg class="icono"><use href="#i-candado"/></svg></span><span>Pedidos en firme<small>al llegar la hora de corte</small></span></div>
+        <p class="nota-ejemplo">Pantallas reales de Lonchi con datos de ejemplo.</p>
       </div>
     </div>
   </section>
@@ -195,7 +196,7 @@
           <p class="entrada">Sabes cuánto producir de cada plato antes de prender el fogón, y cada comida sale con el nombre de quien la pidió. Tus empresas piden con tu menú, tu logo y tus colores.</p>
           <a class="boton boton--principal" href="#contacto">Quiero verlo con mi menú</a>
         </div>
-        <figure class="foto revela" style="margin:0"><img src="assets/fotos/cocina.webp" width="1536" height="1024" alt="Cocineros sirviendo porciones en envases para llevar en una cocina de catering" loading="lazy"></figure>
+        <figure class="foto revela" style="margin:0"><img src="assets/fotos/cocina.webp" srcset="assets/fotos/cocina-768.webp 768w, assets/fotos/cocina.webp 1536w" sizes="(max-width: 900px) 100vw, 560px" width="1536" height="1024" alt="Cocineros sirviendo porciones en envases para llevar en una cocina de catering" loading="lazy"></figure>
       </div>
 
       <div class="beneficios" style="margin-top:56px">
@@ -222,11 +223,11 @@
         <article class="beneficio revela">
           <span class="beneficio__icono"><svg class="icono" aria-hidden="true"><use href="#i-paleta"/></svg></span>
           <h3>Con tu marca</h3>
-          <p>Tu logo y tus colores en la pantalla de acceso, el menú, los correos y los conduces. Cada empresa suma su nombre y su logo.</p>
+          <p>Tu logo y tus colores en la pantalla de acceso y en el menú. Los correos llevan tu nombre y tu color, y los conduces, tu nombre. Cada empresa suma su nombre y su logo.</p>
         </article>
         <article class="beneficio revela">
           <span class="beneficio__icono"><svg class="icono" aria-hidden="true"><use href="#i-calendario"/></svg></span>
-          <h3>La semana, en minutos</h3>
+          <h3>La semana, sin repetir trabajo</h3>
           <p>Arma el menú por día con cupo por plato y cópialo a la semana siguiente. Lo que se cambia queda anotado: quién, qué y cuándo.</p>
         </article>
       </div>
@@ -239,24 +240,24 @@
           <button class="pestana" role="tab" type="button" id="tab-c4" aria-controls="pan-c4" aria-selected="false" tabindex="-1">Entregas</button>
           <button class="pestana" role="tab" type="button" id="tab-c5" aria-controls="pan-c5" aria-selected="false" tabindex="-1">Inicio</button>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-c1" aria-labelledby="tab-c1">
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/produccion</div></div><img src="assets/capturas/cocina-produccion.webp" width="1280" height="800" alt="Producción del día: pedidos, en firme, platos a producir por empresa y sede" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-c1" aria-labelledby="tab-c1">
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/produccion</div></div><a class="ampliar" href="assets/capturas/cocina-produccion.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/cocina-produccion.webp" width="1280" height="800" alt="Producción del día: pedidos, en firme, platos a producir por empresa y sede" loading="lazy"></a></div>
           <div><h3>Cuánto producir, en vivo</h3><p>Platos y acompañantes por empresa y sede. Ves cuántos pedidos ya están en firme y cuántos todavía pueden cambiar, y la pantalla se refresca sola.</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-c2" aria-labelledby="tab-c2" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/menu</div></div><img src="assets/capturas/cocina-menu.webp" width="1280" height="800" alt="Menú de la semana: platos por día con sus pedidos y su cupo" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-c2" aria-labelledby="tab-c2" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/menu</div></div><a class="ampliar" href="assets/capturas/cocina-menu.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/cocina-menu.webp" width="1280" height="800" alt="Menú de la semana: platos por día con sus pedidos y su cupo" loading="lazy"></a></div>
           <div><h3>El menú de la semana</h3><p>Los platos de cada día con su cupo y los pedidos que llevan. Copia el menú a la semana siguiente o trae el de la anterior.</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-c3" aria-labelledby="tab-c3" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/platos</div></div><img src="assets/capturas/cocina-platos.webp" width="1280" height="800" alt="Catálogo de platos con categoría, precio y estado, y el formulario de acompañantes y adicionales" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-c3" aria-labelledby="tab-c3" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/platos</div></div><a class="ampliar" href="assets/capturas/cocina-platos.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/cocina-platos.webp" width="1280" height="800" alt="Catálogo de platos con categoría, precio y estado, y el formulario de acompañantes y adicionales" loading="lazy"></a></div>
           <div><h3>Tu catálogo</h3><p>Cada plato con su categoría, su precio, sus etiquetas y cuántos acompañantes se eligen de cada categoría: «un arroz y una ensalada».</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-c4" aria-labelledby="tab-c4" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/entregas</div></div><img src="assets/capturas/cocina-entregas.webp" width="1280" height="800" alt="Entregas del día por ruta y retiro en el local, con botones de etiquetas y conduces" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-c4" aria-labelledby="tab-c4" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina/entregas</div></div><a class="ampliar" href="assets/capturas/cocina-entregas.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/cocina-entregas.webp" width="1280" height="800" alt="Entregas del día por ruta y retiro en el local, con botones de etiquetas y conduces" loading="lazy"></a></div>
           <div><h3>Listo para salir</h3><p>Entregas por ruta y retiros en el local. Las etiquetas de cada comida y el conduce de cada parada, a un clic.</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-c5" aria-labelledby="tab-c5" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina</div></div><img src="assets/capturas/cocina-inicio.webp" width="1280" height="800" alt="Inicio de la cocina: pedidos de hoy, lo que hay que producir, empresas y próximos días" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-c5" aria-labelledby="tab-c5" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/cocina</div></div><a class="ampliar" href="assets/capturas/cocina-inicio.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/cocina-inicio.webp" width="1280" height="800" alt="Inicio de la cocina: pedidos de hoy, lo que hay que producir, empresas y próximos días" loading="lazy"></a></div>
           <div><h3>Tu día de un vistazo</h3><p>Pedidos de hoy, lo que falta por producir, cada empresa y cómo va el menú de los próximos días.</p></div>
         </div>
       </div>
@@ -267,7 +268,7 @@
     <div class="contenedor app-grid">
       <div class="revela">
         <span class="etiqueta">Para quien come</span>
-        <h2 id="titulo-pide">Pedir el almuerzo toma un minuto</h2>
+        <h2 id="titulo-pide">Pedir el almuerzo, desde el teléfono</h2>
         <p class="entrada">Desde el teléfono o la computadora, sin instalar nada y sin contraseña: se entra con un código de 6 dígitos que llega al correo.</p>
         <ul class="lista-check">
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><div><strong>El menú de hoy y de los próximos días</strong><span>Con foto, porción, calorías y etiquetas como «Vegetariano» o «Contiene gluten».</span></div></li>
@@ -290,10 +291,10 @@
       <div class="foto-bloque foto-bloque--inverso">
         <div class="revela">
           <span class="etiqueta">Para las empresas</span>
-          <h2 id="titulo-empresas">Un beneficio para tu gente, sin trabajo para ti</h2>
-          <p class="entrada" style="color:#c9d5cb">La empresa decide cuánto pone y Lonchi lo aplica en cada pedido. Nadie tiene que recoger listas ni sacar cuentas a fin de mes.</p>
+          <h2 id="titulo-empresas">Un beneficio para tu gente, fácil de administrar</h2>
+          <p class="entrada" style="color:#c9d5cb">La empresa decide cuánto pone y Lonchi lo aplica en cada pedido. Sin recoger listas: el consumo de cada período está en una pantalla y en Excel.</p>
         </div>
-        <figure class="foto revela" style="margin:0"><img src="assets/fotos/oficina.webp" width="1536" height="1024" alt="Compañeros de trabajo almorzando juntos en una sala de reuniones" loading="lazy"></figure>
+        <figure class="foto revela" style="margin:0"><img src="assets/fotos/oficina.webp" srcset="assets/fotos/oficina-768.webp 768w, assets/fotos/oficina.webp 1536w" sizes="(max-width: 900px) 100vw, 560px" width="1536" height="1024" alt="Compañeros de trabajo almorzando juntos en una sala de reuniones" loading="lazy"></figure>
       </div>
 
       <h3 style="margin-top:56px" class="revela">Cada empresa elige quién paga</h3>
@@ -318,16 +319,16 @@
           <button class="pestana" role="tab" type="button" id="tab-e2" aria-controls="pan-e2" aria-selected="false" tabindex="-1">Personas</button>
           <button class="pestana" role="tab" type="button" id="tab-e3" aria-controls="pan-e3" aria-selected="false" tabindex="-1">Invitados</button>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-e1" aria-labelledby="tab-e1">
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/consumo</div></div><img src="assets/capturas/empresa-consumo.webp" width="1280" height="800" alt="Consumo de la empresa: pedidos, total consumido, lo que paga la empresa y las personas, y la gráfica por día" loading="lazy"></div>
-          <div><h3>Lo que se consumió</h3><p>Pedidos, total, lo que pagó la empresa y lo que pagaron las personas, con la gráfica de cada día y la descarga en Excel.</p></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-e1" aria-labelledby="tab-e1">
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/consumo</div></div><a class="ampliar" href="assets/capturas/empresa-consumo.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/empresa-consumo.webp" width="1280" height="800" alt="Consumo de la empresa: pedidos, total consumido, la parte de la empresa y la de las personas, y la gráfica por día" loading="lazy"></a></div>
+          <div><h3>Lo que se consumió</h3><p>Pedidos, total consumido, la parte que le toca a la empresa y la que les toca a las personas, con la gráfica de cada día y la descarga en Excel.</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-e2" aria-labelledby="tab-e2" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/personas</div></div><img src="assets/capturas/empresa-personas.webp" width="1280" height="800" alt="Personas de la empresa: invitar a una persona, importar desde Excel y la lista de registrados" loading="lazy"></div>
-          <div><h3>Quién come</h3><p>Invita a cada persona con su sede y su rol, o súbelas todas desde Excel. Activa y desactiva cuando haga falta.</p></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-e2" aria-labelledby="tab-e2" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/personas</div></div><a class="ampliar" href="assets/capturas/empresa-personas.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/empresa-personas.webp" width="1280" height="800" alt="Personas de la empresa: invitar a una persona, importar desde Excel y la lista de registrados" loading="lazy"></a></div>
+          <div><h3>Quién come</h3><p>Invita a cada persona con su sede y su rol, o invítalas a todas desde Excel. Activa y desactiva cuando haga falta.</p></div>
         </div>
-        <div class="panel-galeria" role="tabpanel" id="pan-e3" aria-labelledby="tab-e3" hidden>
-          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/invitados</div></div><img src="assets/capturas/empresa-invitados.webp" width="1280" height="800" alt="Invitados: generar enlaces para un día, con o sin monto máximo" loading="lazy"></div>
+        <div class="panel-galeria" role="tabpanel" tabindex="0" id="pan-e3" aria-labelledby="tab-e3" hidden>
+          <div class="ventana"><div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span><div class="ventana__url">app.lonchi.do/empresa/invitados</div></div><a class="ampliar" href="assets/capturas/empresa-invitados.webp" target="_blank" rel="noopener" aria-label="Ver la pantalla en grande"><img src="assets/capturas/empresa-invitados.webp" width="1280" height="800" alt="Invitados: generar enlaces para un día, con o sin monto máximo" loading="lazy"></a></div>
           <div><h3>Visitas que también comen</h3><p>Genera un enlace por invitado para un día. Quien lo recibe escribe su nombre y pide su comida, por cuenta de la empresa.</p></div>
         </div>
       </div>
@@ -345,8 +346,8 @@
         <details class="revela"><summary>¿Cómo entra cada persona?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Con su correo: recibe un código de 6 dígitos y entra, sin contraseña que recordar. La empresa la invita, o la persona se registra sola con el correo de la empresa.</p></details>
         <details class="revela"><summary>¿Hasta cuándo se puede pedir?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Cada empresa tiene su hora de corte. Hasta entonces se puede pedir para ese día o para los próximos, y cambiar o cancelar el pedido. Al llegar la hora, los pedidos se cierran solos y la cocina produce con las cantidades en firme.</p></details>
         <details class="revela"><summary>¿Quién paga la comida?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Lo decide cada empresa: puede pagarla toda, poner un monto fijo o un porcentaje, o que la pague la persona, con tope diario o mensual. Al pedir, cada quien ve lo que paga y lo que pone su empresa.</p></details>
-        <details class="revela"><summary>¿Lonchi lleva la marca de mi cocina?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Tu logo y tus colores salen en la pantalla de acceso, en el menú, en los correos y en los conduces. Cada empresa agrega su nombre y su logo.</p></details>
-        <details class="revela"><summary>¿Se puede pedir para otra persona o para una visita?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. El administrador de la empresa, y quien tenga el permiso, arma un pedido grupal para su gente y para invitados. También puede generar un enlace por invitado, con un monto máximo o sin límite.</p></details>
+        <details class="revela"><summary>¿Lonchi lleva la marca de mi cocina?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Tu logo y tus colores salen en la pantalla de acceso y en el menú que ve cada persona. Los correos llevan tu nombre y tu color, y los conduces, tu nombre. Cada empresa agrega su nombre y su logo.</p></details>
+        <details class="revela"><summary>¿Se puede pedir para otra persona o para una visita?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. El administrador de la empresa y quien tenga el permiso arman un pedido grupal para su gente y para invitados. El administrador también puede generar un enlace por invitado, con un monto máximo o sin límite.</p></details>
         <details class="revela"><summary>¿Qué pasa si un plato se agota?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Cada plato del menú puede llevar un cupo. Quien pide ve cuántos quedan y, al agotarse, ya no se puede pedir.</p></details>
         <details class="revela"><summary>¿Cómo llega la comida?<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Según cada empresa: entrega en su sede o retiro en el local de la cocina. La cocina tiene la lista de entrega por ruta, la de retiro, las etiquetas con el nombre de cada persona y los conduces.</p></details>
       </div>
@@ -363,9 +364,9 @@
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><div><strong>¿Tienes una cocina o un catering?</strong><span>Te enseñamos cómo se arma tu menú y cómo te llegan los pedidos.</span></div></li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><div><strong>¿Tienes una empresa?</strong><span>Cuéntanos de tu gente y de tu cocina, y vemos cómo ofrecerles el almuerzo con Lonchi.</span></div></li>
         </ul>
-        <figure class="foto" style="margin:28px 0 0"><img src="assets/fotos/hero-plato.webp" width="1536" height="1024" alt="Plato del día: arroz blanco, habichuelas, pollo guisado, ensalada y plátano maduro en un envase para llevar" loading="lazy"></figure>
+        <figure class="foto" style="margin:28px 0 0"><img src="assets/fotos/hero-plato.webp" srcset="assets/fotos/hero-plato-768.webp 768w, assets/fotos/hero-plato.webp 1536w" sizes="(max-width: 900px) 100vw, 560px" width="1536" height="1024" alt="Plato del día: arroz blanco, habichuelas, pollo guisado, ensalada y plátano maduro en un envase para llevar" loading="lazy"></figure>
       </div>
-      <form class="formulario revela" id="formulario" novalidate data-url="">
+      <form class="formulario revela" id="formulario" method="post" action="#contacto" data-url="" data-captcha="">
         <div class="campos">
           <fieldset class="campo campo--ancho">
             <legend>Soy</legend>

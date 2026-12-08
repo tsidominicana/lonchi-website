@@ -128,6 +128,8 @@ p { margin: 0 0 1em; }
 }
 .telefono::before { content: ""; position: absolute; top: 16px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 12px; background: #0c120e; z-index: 2; }
 .telefono img { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: top; border-radius: 31px; background: var(--blanco); padding-top: 26px; }
+.nota-ejemplo { position: absolute; left: 0; bottom: -30px; margin: 0; font-size: .8rem; color: var(--tinta-500); font-weight: 600; }
+.ampliar { display: block; cursor: zoom-in; }
 .vitrina .telefono { position: absolute; right: -6px; bottom: 0; width: 34%; min-width: 170px; }
 .ficha {
   position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
@@ -232,12 +234,12 @@ p { margin: 0 0 1em; }
 .campo--ancho { grid-column: 1 / -1; }
 .campo label, .campo legend { font-weight: 800; font-size: .93rem; }
 .campo small { color: var(--tinta-500); font-weight: 600; }
-.campo input, .campo textarea, .campo select {
+.campo input:not([type="radio"]), .campo textarea, .campo select {
   width: 100%; min-height: var(--toque); padding: 10px 14px; border-radius: var(--radio-m);
   border: 1px solid #7c8781; background: var(--blanco); font: inherit; font-size: 1rem; color: inherit;
 }
 .campo textarea { min-height: 96px; resize: vertical; }
-.campo input:focus, .campo textarea:focus, .campo select:focus { outline: 3px solid rgba(200, 102, 50, .35); border-color: var(--naranja); }
+.campo input:not([type="radio"]):focus, .campo textarea:focus, .campo select:focus { outline: 3px solid rgba(200, 102, 50, .35); border-color: var(--naranja); }
 fieldset.campo { border: 0; padding: 0; margin: 0; }
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .opcion { position: relative; display: flex; align-items: center; gap: 10px; min-height: var(--toque); padding: 10px 14px; border-radius: var(--radio-m); border: 1px solid #7c8781; cursor: pointer; font-weight: 700; }
@@ -245,6 +247,8 @@ fieldset.campo { border: 0; padding: 0; margin: 0; }
 .opcion:has(input:checked) { border-color: var(--naranja); background: #fff4ec; }
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .formulario .boton { width: 100%; margin-top: 20px; }
+.campo [aria-invalid="true"] { border-color: #b42318; background: #fff8f7; }
+.campo__error { color: #b42318; font-size: .85rem; font-weight: 700; }
 .formulario__msg { min-height: 1.6em; margin: 14px 0 0; font-weight: 700; }
 .formulario__msg.ok { color: var(--exito); }
 .formulario__msg.error { color: #b42318; }
@@ -299,6 +303,7 @@ fieldset.campo { border: 0; padding: 0; margin: 0; }
   .vitrina .telefono { width: 42%; min-width: 0; right: -4px; }
   .ficha--corte { left: 0; bottom: 8px; font-size: .82rem; }
   .ficha--aporte { display: none; }
+  .nota-ejemplo { bottom: -34px; }
   .telefonos { gap: 10px; }
   .telefonos .telefono { padding: 6px; border-radius: 26px; }
   .telefonos .telefono img { border-radius: 21px; padding-top: 18px; }
