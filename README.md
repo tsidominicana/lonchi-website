@@ -36,8 +36,8 @@ Salen de las capturas de demostración de la app. El retoque quita el indicador 
 - [x] Formulario conectado (2026-12-08): captura de leads «Web Lonchi» en el CRM (id `6b18281a967df9c3a`, formId `6b18281a967c70786`, equipo Ventas, origen Web Site, captcha). `lonchi.do` y `www.lonchi.do` agregados a la clave reCAPTCHA compartida del CRM. Falta la prueba real desde lonchi.do ya publicado (y borrar ese lead de prueba).
 - [x] Analytics: propiedad GA4 `lonchi.do` (566066250, cuenta tsi-dominicana), flujo web «Lonchi web» (16506415919), ID `G-45M37XQCM8` en el `<head>` de `index.html`. Tras 24 h con datos, marcar `generate_lead` como evento clave.
 - [x] Repositorio público `tsidominicana/lonchi-website` y Pages desde `main` (`/`), creado el 2026-12-08: https://tsidominicana.github.io/lonchi-website/ (provisional hasta el dominio).
-- [ ] DNS en Cloudflare (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
-- [ ] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
+- [x] DNS en Cloudflare (2026-12-08) (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
+- [x] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
 - [ ] `python tools/version-assets.py` antes de cada publicación (pone `?v=` a CSS, JS, fuente e imágenes).
 - [x] Search Console: propiedad de dominio `sc-domain:lonchi.do` (cuenta de Google de Luis, la misma de tsi.com.do), verificada por TXT en Cloudflare el 2026-12-08. **No borrar ese TXT.**
 - [ ] Al publicar: enviar `sitemap.xml` en Search Console, pedir la indexación de la portada y pasarla por el depurador de Facebook.
