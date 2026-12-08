@@ -39,4 +39,5 @@ Salen de las capturas de demostración de la app. `tools/retocar-capturas.py` qu
 - [ ] DNS en Cloudflare (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
 - [ ] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
 - [ ] `python tools/version-assets.py` antes de cada publicación (pone `?v=` a CSS, JS e imágenes).
-- [ ] Search Console (prefijo `https://lonchi.do/`), enviar `sitemap.xml`, y pasar la portada por el depurador de Facebook.
+- [x] Search Console: propiedad de dominio `sc-domain:lonchi.do` (cuenta de Google de Luis, la misma de tsi.com.do), verificada por TXT en Cloudflare el 2026-12-08. **No borrar ese TXT.**
+- [ ] Al publicar: enviar `sitemap.xml` en Search Console, pedir la indexación de la portada y pasarla por el depurador de Facebook.
