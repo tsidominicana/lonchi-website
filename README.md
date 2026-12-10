@@ -39,5 +39,5 @@ Salen de las capturas de demostración de la app. El retoque quita el indicador 
 - [x] DNS en Cloudflare (2026-12-08) (registros en «Solo DNS», nube gris, para que GitHub emita el certificado): `lonchi.do` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `tsidominicana.github.io`.
 - [x] Solo después del DNS: archivo `CNAME` con `lonchi.do`, dominio en Pages y HTTPS forzado.
 - [ ] `python tools/version-assets.py` antes de cada publicación (pone `?v=` a CSS, JS, fuente e imágenes).
-- [x] Search Console: propiedad de dominio `sc-domain:lonchi.do` (cuenta de Google de Luis, la misma de tsi.com.do), verificada por TXT en Cloudflare el 2026-12-08. **No borrar ese TXT.**
+- [x] Search Console: propiedad de dominio `sc-domain:lonchi.do` (cuenta de Google de Luis, la misma de tsi.com.do), verificada por TXT en Cloudflare el 2026-12-08. Vinculada con GA4 (flujo «Lonchi web») el 2026-12-10. **No borrar ese TXT.**
 - [x] Al publicar (2026-12-08): `sitemap.xml` enviado en Search Console, indexación de la portada pedida y tarjeta revisada en el depurador de Facebook.
